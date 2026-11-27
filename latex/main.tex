@@ -1,0 +1,42 @@
+% Biên dịch bằng pdfLaTeX từ thư mục này: pdflatex main.tex
+\documentclass[12pt,a4paper]{article}
+
+% Bộ mã và font T5 cho tiếng Việt khi dùng pdfLaTeX.
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{scrextend}
+\changefontsizes{13pt}
+
+\usepackage{fit_hcmus}
+\usepackage{array}
+\usepackage{amssymb}
+
+\courseid{CSC10007}
+\coursename{HỆ ĐIỀU HÀNH}
+\reportsubtitle{BÁO CÁO PROJECT 3: BẢNG TRANG (PAGE TABLE)}
+\title{TÌM HIỂU VÀ MỞ RỘNG BẢNG TRANG TRONG HỆ ĐIỀU HÀNH XV6}
+\instructor{ThS. Lê Viết Long}
+\classid{24\_22}
+\academicyear{Học kỳ I, 2026--2027}
+\author{\begin{tabular}{l@{\hspace{1.5cm}}l}
+    \textbf{MSSV} & \textbf{Họ và tên} \\
+    23120013 & Nghiêm Lê Duy Anh (Chức năng 1: Tăng tốc system call) \\
+    24120205 & Trần Văn Nguyên \\
+    24120471 & ...
+\end{tabular}}
+
+\begin{document}
+\pagestyle{fancy}
+\makecoverpage
+
+% Chức năng 1 (Tăng tốc system call) - Phần của Nghiêm Lê Duy Anh
+\input{sections/01_speedup_syscall}
+
+% Chức năng 2 (In bảng trang - vmprint)
+\input{sections/02_vmprint}
+
+% Chức năng 3 (Phát hiện các trang đã truy cập - pgaccess) do thành viên khác phụ trách
+% \input{sections/03_pgaccess}
+
+\end{document}

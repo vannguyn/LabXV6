@@ -205,6 +205,8 @@ UPROGS=\
 	$U/_sysinfo\
 	$U/_sysinfotest\
 	$U/_pstree\
+	$U/_pgtbltest\
+	$U/_ugetpid\
 
 
 
