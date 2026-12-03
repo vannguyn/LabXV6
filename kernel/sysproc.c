@@ -146,3 +146,37 @@ sys_ptree(void)
 
   return count;
 }
+
+uint64
+sys_pgaccess(void)
+{
+  uint64 start_va;
+  int npages;
+  uint64 uaddr;
+  unsigned int mask = 0;
+  struct proc *p = myproc();
+
+  argaddr(0, &start_va);
+  argint(1, &npages);
+  argaddr(2, &uaddr);
+
+  if(npages < 0 || npages > 32)
+    return -1;
+
+  for(int i = 0; i < npages; i++){
+    uint64 va = start_va + (uint64)i * PGSIZE;
+    if(va >= MAXVA)
+      return -1;
+    pte_t *pte = walk(p->pagetable, va, 0);
+    if(pte != 0 && (*pte & PTE_V) && (*pte & PTE_A)){
+      mask |= (1U << i);
+      *pte &= ~PTE_A;
+    }
+  }
+
+  sfence_vma();
+
+  if(copyout(p->pagetable, uaddr, (char *)&mask, sizeof(mask)) < 0)
+    return -1;
+  return 0;
+}

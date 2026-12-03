@@ -53,4 +53,11 @@ def test_ugetpid():
     ]))
     r.match('ugetpid_test: OK')
 
+@test(40, "pgaccess_test")
+def test_pgaccess():
+    r.run_qemu(shell_script([
+        'pgtbltest'
+    ]))
+    r.match('pgaccess_test: OK')
+
 run_tests()
